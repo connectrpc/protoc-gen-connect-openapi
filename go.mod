@@ -14,7 +14,7 @@ require (
 	github.com/lmittmann/tint v1.2.1
 	github.com/pb33f/go-yaml v0.2.0
 	github.com/pb33f/libopenapi v0.43.2
-	github.com/pb33f/libopenapi-validator v0.16.3
+	github.com/pb33f/libopenapi-validator v0.16.5
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/stretchr/testify v1.12.1
 	go.yaml.in/yaml/v3 v3.0.6
@@ -37,6 +37,6 @@ require (
 	golang.org/x/exp v0.0.0-20261106112924-d498a4c2cc9a // indirect
 	golang.org/x/net v0.62.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
 )
