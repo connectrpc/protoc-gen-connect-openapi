@@ -128,9 +128,7 @@ paths:
           in: query
           description: Only return events with this label.
           schema:
-            type:
-              - string
-              - "null"
+            type: string
       responses:
         default:
           description: An unexpected error response.

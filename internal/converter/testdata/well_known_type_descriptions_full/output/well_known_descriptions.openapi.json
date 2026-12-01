@@ -54,10 +54,7 @@
             "in": "query",
             "description": "Only return events with this label.",
             "schema": {
-              "type": [
-                "string",
-                "null"
-              ]
+              "type": "string"
             }
           }
         ],

@@ -188,17 +188,8 @@ func FieldToSchema(opts options.Options, parent *base.SchemaProxy, tt protorefle
 						ref,
 						base.CreateSchemaProxy(&base.Schema{Type: []string{"null"}}),
 					}
-				} else if opts.Compat == options.CompatOpenAPI30 {
-					// OpenAPI 3.0 tooling ignores keywords next to a $ref;
-					// allOf means the same thing and is understood by both.
-					msg.AllOf = []*base.SchemaProxy{ref}
 				} else {
-					// libopenapi can't render a $ref with siblings, so it's set
-					// as an extension, which renders as a plain key.
-					if msg.Extensions == nil {
-						msg.Extensions = orderedmap.New[string, *yaml.Node]()
-					}
-					msg.Extensions.Set("$ref", utils.CreateStringNode(ref.GetReference()))
+					SetReference(opts, msg, ref)
 				}
 			}
 			return base.CreateSchemaProxy(msg)
@@ -207,6 +198,22 @@ func FieldToSchema(opts options.Options, parent *base.SchemaProxy, tt protorefle
 		s := ScalarFieldToSchema(opts, parent, tt, false)
 		return base.CreateSchemaProxy(s)
 	}
+}
+
+// SetReference makes s refer to ref while keeping its own keywords.
+func SetReference(opts options.Options, s *base.Schema, ref *base.SchemaProxy) {
+	if opts.Compat == options.CompatOpenAPI30 {
+		// OpenAPI 3.0 tooling ignores keywords next to a $ref;
+		// allOf means the same thing and is understood by both.
+		s.AllOf = []*base.SchemaProxy{ref}
+		return
+	}
+	// libopenapi can't render a $ref with siblings, so it's set
+	// as an extension, which renders as a plain key.
+	if s.Extensions == nil {
+		s.Extensions = orderedmap.New[string, *yaml.Node]()
+	}
+	s.Extensions.Set("$ref", utils.CreateStringNode(ref.GetReference()))
 }
 
 // describesType reports whether an annotation has already given a field a
