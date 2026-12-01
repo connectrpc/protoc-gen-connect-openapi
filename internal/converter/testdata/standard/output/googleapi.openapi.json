@@ -124,10 +124,7 @@
             "in": "query",
             "description": "A string value; `null` is also accepted.",
             "schema": {
-              "type": [
-                "string",
-                "null"
-              ]
+              "type": "string"
             }
           }
         ],

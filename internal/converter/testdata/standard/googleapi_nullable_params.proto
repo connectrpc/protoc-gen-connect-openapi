@@ -1,0 +1,53 @@
+// Copyright 2023-2026 The Connect Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package googleapi_nullable_params;
+
+import "google/api/annotations.proto";
+import "google/protobuf/wrappers.proto";
+
+// Tests that fields accepting JSON null aren't nullable as query parameters, since a URL can't carry null.
+service NullableParamsService {
+  rpc ListThings(ListThingsRequest) returns (ListThingsResponse) {
+    option (google.api.http).get = "/v1/things";
+  }
+}
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  COLOR_RED = 1;
+}
+
+message ListThingsRequest {
+  google.protobuf.StringValue label = 1;
+  google.protobuf.BoolValue archived = 2;
+  google.protobuf.Int32Value min_size = 3;
+  google.protobuf.UInt32Value max_size = 4;
+  google.protobuf.Int64Value owner_id = 5;
+  google.protobuf.UInt64Value group_id = 6;
+  google.protobuf.FloatValue min_score = 7;
+  google.protobuf.DoubleValue max_score = 8;
+  google.protobuf.BytesValue cursor = 9;
+  optional Color color = 10;
+}
+
+message ListThingsResponse {
+  repeated Thing things = 1;
+}
+
+message Thing {
+  string name = 1;
+}
