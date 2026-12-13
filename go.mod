@@ -3,7 +3,7 @@ module connectrpc.com/protoc-gen-connect-openapi
 go 1.26.0
 
 require (
-	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2
+	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2
 	buf.build/gen/go/connectrpc/eliza/connectrpc/go/v2 v2.0.2-20230913231627-233fca715f49.1
 	buf.build/gen/go/connectrpc/eliza/protocolbuffers/go v1.36.12-20230913231627-233fca715f49.2
 	buf.build/go/protovalidate v1.4.1
