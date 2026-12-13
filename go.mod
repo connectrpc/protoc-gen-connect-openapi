@@ -8,7 +8,7 @@ require (
 	buf.build/gen/go/connectrpc/eliza/protocolbuffers/go v1.36.12-20230913231627-233fca715f49.2
 	buf.build/go/protovalidate v1.4.1
 	cel.dev/cel-go v0.33.4
-	connectrpc.com/connect/v2 v2.0.2
+	connectrpc.com/connect/v2 v2.2.0
 	github.com/gobwas/glob v1.1.0
 	github.com/google/gnostic v0.7.1
 	github.com/lmittmann/tint v1.2.1
@@ -28,6 +28,7 @@ require (
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/basgys/goxml2json v1.1.1-0.20231018121955-e66ee54ceaad // indirect
 	github.com/buger/jsonparser v1.6.1 // indirect
+	github.com/coder/websocket v1.8.15 // indirect
 	github.com/dlclark/regexp2 v1.11.5 // indirect
 	github.com/go-openapi/jsonpointer v1.0.2 // indirect
 	github.com/google/gnostic-models v0.7.1 // indirect
