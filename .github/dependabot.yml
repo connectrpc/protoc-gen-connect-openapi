@@ -4,11 +4,17 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - "sudorandom"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - "sudorandom"
   - package-ecosystem: "npm"
     directory: "/demo"
     schedule:
       interval: "weekly"
+    assignees:
+      - "sudorandom"
