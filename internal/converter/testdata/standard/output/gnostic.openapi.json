@@ -246,10 +246,7 @@
             "in": "query",
             "description": "Custom description for a field",
             "schema": {
-              "type": [
-                "string",
-                "null"
-              ],
+              "type": "string",
               "examples": [
                 "Example value"
               ],

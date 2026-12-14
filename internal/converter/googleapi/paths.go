@@ -762,6 +762,7 @@ func buildParameter(opts options.Options, name string, in string, field protoref
 	if schemaProxy != nil && schemaProxy.Schema() != nil {
 		description = schemaProxy.Schema().Description
 		schemaProxy.Schema().Description = ""
+		removeNullType(opts, schemaProxy.Schema())
 	}
 	if description == "" {
 		description = util.FormatComments(loc)
@@ -776,4 +777,22 @@ func buildParameter(opts options.Options, name string, in string, field protoref
 		AllowReserved: allowReserved && in == "query",
 		Deprecated:    deprecated != nil && *deprecated,
 	}
+}
+
+// removeNullType removes null from a parameter schema, since a URL can't carry
+// JSON null.
+func removeNullType(opts options.Options, s *base.Schema) {
+	isNull := func(branch *base.SchemaProxy) bool {
+		return !branch.IsReference() && slices.Equal(branch.Schema().Type, []string{"null"})
+	}
+	s.Type = slices.DeleteFunc(s.Type, func(t string) bool { return t == "null" })
+	if len(s.Type) == 0 {
+		s.Type = nil
+	}
+	// An optional message or enum field is a oneOf of its reference and null.
+	if len(s.OneOf) == 2 && s.OneOf[0].IsReference() && isNull(s.OneOf[1]) {
+		schema.SetReference(opts, s, s.OneOf[0])
+		s.OneOf = nil
+	}
+	s.OneOf = slices.DeleteFunc(s.OneOf, isNull)
 }

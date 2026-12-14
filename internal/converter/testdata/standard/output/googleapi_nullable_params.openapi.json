@@ -1,0 +1,375 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "googleapi_nullable_params",
+    "description": "## googleapi_nullable_params.NullableParamsService\n\nTests that fields accepting JSON null aren't nullable as query parameters, since a URL can't carry null.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/things": {
+      "get": {
+        "tags": [
+          "googleapi_nullable_params.NullableParamsService"
+        ],
+        "summary": "ListThings",
+        "operationId": "googleapi_nullable_params.NullableParamsService.ListThings",
+        "parameters": [
+          {
+            "name": "label",
+            "in": "query",
+            "description": "A string value; `null` is also accepted.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "description": "A boolean value; `null` is also accepted.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "minSize",
+            "in": "query",
+            "description": "A signed 32-bit integer; `null` is also accepted.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "maxSize",
+            "in": "query",
+            "description": "An unsigned 32-bit integer; `null` is also accepted.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ownerId",
+            "in": "query",
+            "description": "A signed 64-bit integer encoded as a decimal string. Input may also be a JSON number or `null`.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          {
+            "name": "groupId",
+            "in": "query",
+            "description": "An unsigned 64-bit integer encoded as a decimal string. Input may also be a JSON number or `null`.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          {
+            "name": "minScore",
+            "in": "query",
+            "description": "A single-precision number. The non-finite values `NaN`, `Infinity`, and `-Infinity` are encoded as strings; `null` is also accepted.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          {
+            "name": "maxScore",
+            "in": "query",
+            "description": "A double-precision number. The non-finite values `NaN`, `Infinity`, and `-Infinity` are encoded as strings; `null` is also accepted.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "A base64-encoded byte string; `null` is also accepted.",
+            "schema": {
+              "type": "string",
+              "format": "byte"
+            }
+          },
+          {
+            "name": "color",
+            "in": "query",
+            "schema": {
+              "title": "color",
+              "$ref": "#/components/schemas/googleapi_nullable_params.Color"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/googleapi_nullable_params.ListThingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "google.protobuf.Any": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "description": "A URL/resource name that uniquely identifies the type of the serialized message."
+          }
+        },
+        "additionalProperties": true,
+        "description": "Contains an arbitrary serialized message along with a @type that describes the type of the serialized message."
+      },
+      "google.protobuf.BoolValue": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "A boolean value; `null` is also accepted."
+      },
+      "google.protobuf.BytesValue": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "byte",
+        "description": "A base64-encoded byte string; `null` is also accepted."
+      },
+      "google.protobuf.DoubleValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "A double-precision number. The non-finite values `NaN`, `Infinity`, and `-Infinity` are encoded as strings; `null` is also accepted."
+      },
+      "google.protobuf.FloatValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "A single-precision number. The non-finite values `NaN`, `Infinity`, and `-Infinity` are encoded as strings; `null` is also accepted."
+      },
+      "google.protobuf.Int32Value": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "A signed 32-bit integer; `null` is also accepted."
+      },
+      "google.protobuf.Int64Value": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "A signed 64-bit integer encoded as a decimal string. Input may also be a JSON number or `null`."
+      },
+      "google.protobuf.StringValue": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "A string value; `null` is also accepted."
+      },
+      "google.protobuf.UInt32Value": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "An unsigned 32-bit integer; `null` is also accepted."
+      },
+      "google.protobuf.UInt64Value": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "An unsigned 64-bit integer encoded as a decimal string. Input may also be a JSON number or `null`."
+      },
+      "google.rpc.Status": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The status code, which should be an enum value of google.rpc.Code."
+          },
+          "message": {
+            "type": "string",
+            "description": "A developer-facing error message."
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/google.protobuf.Any"
+            },
+            "description": "A list of messages that carry the error details."
+          }
+        },
+        "description": "The Status type defines a logical error model suitable for gRPC and REST APIs."
+      },
+      "googleapi_nullable_params.Color": {
+        "type": "string",
+        "title": "Color",
+        "enum": [
+          "COLOR_UNSPECIFIED",
+          "COLOR_RED"
+        ]
+      },
+      "googleapi_nullable_params.ListThingsRequest": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "title": "label",
+            "$ref": "#/components/schemas/google.protobuf.StringValue"
+          },
+          "archived": {
+            "title": "archived",
+            "$ref": "#/components/schemas/google.protobuf.BoolValue"
+          },
+          "minSize": {
+            "title": "min_size",
+            "$ref": "#/components/schemas/google.protobuf.Int32Value"
+          },
+          "maxSize": {
+            "title": "max_size",
+            "$ref": "#/components/schemas/google.protobuf.UInt32Value"
+          },
+          "ownerId": {
+            "title": "owner_id",
+            "$ref": "#/components/schemas/google.protobuf.Int64Value"
+          },
+          "groupId": {
+            "title": "group_id",
+            "$ref": "#/components/schemas/google.protobuf.UInt64Value"
+          },
+          "minScore": {
+            "title": "min_score",
+            "$ref": "#/components/schemas/google.protobuf.FloatValue"
+          },
+          "maxScore": {
+            "title": "max_score",
+            "$ref": "#/components/schemas/google.protobuf.DoubleValue"
+          },
+          "cursor": {
+            "title": "cursor",
+            "$ref": "#/components/schemas/google.protobuf.BytesValue"
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/googleapi_nullable_params.Color"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "color"
+          }
+        },
+        "title": "ListThingsRequest",
+        "additionalProperties": false
+      },
+      "googleapi_nullable_params.ListThingsResponse": {
+        "type": "object",
+        "properties": {
+          "things": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/googleapi_nullable_params.Thing"
+            },
+            "title": "things"
+          }
+        },
+        "title": "ListThingsResponse",
+        "additionalProperties": false
+      },
+      "googleapi_nullable_params.Thing": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "name"
+          }
+        },
+        "title": "Thing",
+        "additionalProperties": false
+      }
+    }
+  },
+  "security": [],
+  "tags": [
+    {
+      "name": "googleapi_nullable_params.NullableParamsService",
+      "description": "Tests that fields accepting JSON null aren't nullable as query parameters, since a URL can't carry null."
+    }
+  ]
+}
