@@ -17,11 +17,15 @@ syntax = "proto3";
 package compat_openapi_3_0.v1;
 
 import "buf/validate/validate.proto";
+import "google/api/annotations.proto";
 
 // With compat=openapi-3.0, message and enum references that carry sibling
 // keywords are wrapped in allOf.
 service RefsService {
   rpc GetThing(GetThingRequest) returns (Thing);
+  rpc ListThings(ListThingsRequest) returns (ListThingsResponse) {
+    option (google.api.http).get = "/v1/things";
+  }
 }
 
 enum Color {
@@ -31,6 +35,14 @@ enum Color {
 
 message GetThingRequest {
   Color color = 1 [(buf.validate.field).enum.not_in = 0];
+}
+
+message ListThingsRequest {
+  optional Color color = 1;
+}
+
+message ListThingsResponse {
+  repeated Thing things = 1;
 }
 
 message Thing {

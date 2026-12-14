@@ -2,11 +2,28 @@ cases:
   - name: "nullable-fields-as-query-params"
     method: GET
     path: "/v1/things"
-    query: "label=a&archived=true&minSize=1&maxSize=2&ownerId=3&groupId=4&minScore=0.5&maxScore=1.5&cursor=YQ%3D%3D&color=COLOR_RED"
+    query: "label=a&archived=true&minSize=1&maxSize=2&ownerId=3&groupId=4&minScore=0.5&maxScore=1.5&cursor=YQ%3D%3D&color=COLOR_RED&secondaryColor=COLOR_RED"
 
   - name: "optional-enum-query-param-rejects-null"
     method: GET
     path: "/v1/things"
     query: "color=null"
+    errors:
+      - "color"
+
+  - name: "reversed-null-ref-oneof-query-param-rejects-null"
+    method: GET
+    path: "/v1/things"
+    query: "secondaryColor=null"
+    errors:
+      - "secondaryColor"
+
+  - name: "optional-enum-path-param"
+    method: GET
+    path: "/v1/things/COLOR_RED"
+
+  - name: "optional-enum-path-param-rejects-null"
+    method: GET
+    path: "/v1/things/null"
     errors:
       - "color"

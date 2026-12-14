@@ -1,0 +1,7 @@
+# libopenapi-validator doesn't validate query params wrapped in allOf against
+# invalid enum values, so the golden output covers non-nullability.
+cases:
+  - name: "optional-enum-query-param-in-openapi-3-0-compat"
+    method: GET
+    path: "/v1/things"
+    query: "color=COLOR_RED"

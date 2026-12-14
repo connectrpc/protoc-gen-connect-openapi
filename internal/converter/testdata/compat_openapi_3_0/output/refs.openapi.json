@@ -66,6 +66,51 @@
           }
         }
       }
+    },
+    "/v1/things": {
+      "get": {
+        "tags": [
+          "compat_openapi_3_0.v1.RefsService"
+        ],
+        "summary": "ListThings",
+        "operationId": "compat_openapi_3_0.v1.RefsService.ListThings",
+        "parameters": [
+          {
+            "name": "color",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/compat_openapi_3_0.v1.Color"
+                }
+              ],
+              "title": "color"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/compat_openapi_3_0.v1.ListThingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -107,6 +152,38 @@
           }
         },
         "title": "GetThingRequest",
+        "additionalProperties": false
+      },
+      "compat_openapi_3_0.v1.ListThingsRequest": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/compat_openapi_3_0.v1.Color"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "color"
+          }
+        },
+        "title": "ListThingsRequest",
+        "additionalProperties": false
+      },
+      "compat_openapi_3_0.v1.ListThingsResponse": {
+        "type": "object",
+        "properties": {
+          "things": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/compat_openapi_3_0.v1.Thing"
+            },
+            "title": "things"
+          }
+        },
+        "title": "ListThingsResponse",
         "additionalProperties": false
       },
       "compat_openapi_3_0.v1.Thing": {
@@ -226,6 +303,39 @@
         },
         "additionalProperties": true,
         "description": "Contains an arbitrary serialized message along with a @type that describes the type of the serialized message, with an additional debug field for ConnectRPC error details."
+      },
+      "google.protobuf.Any": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "description": "A URL/resource name that uniquely identifies the type of the serialized message."
+          }
+        },
+        "additionalProperties": true,
+        "description": "Contains an arbitrary serialized message along with a @type that describes the type of the serialized message."
+      },
+      "google.rpc.Status": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The status code, which should be an enum value of google.rpc.Code."
+          },
+          "message": {
+            "type": "string",
+            "description": "A developer-facing error message."
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/google.protobuf.Any"
+            },
+            "description": "A list of messages that carry the error details."
+          }
+        },
+        "description": "The Status type defines a logical error model suitable for gRPC and REST APIs."
       }
     }
   },

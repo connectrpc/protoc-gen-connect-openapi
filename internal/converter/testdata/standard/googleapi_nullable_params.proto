@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package googleapi_nullable_params;
 
+import "gnostic/openapi/v3/annotations.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/wrappers.proto";
 
@@ -23,6 +24,9 @@ import "google/protobuf/wrappers.proto";
 service NullableParamsService {
   rpc ListThings(ListThingsRequest) returns (ListThingsResponse) {
     option (google.api.http).get = "/v1/things";
+  }
+  rpc GetThingByColor(GetThingByColorRequest) returns (Thing) {
+    option (google.api.http).get = "/v1/things/{color}";
   }
 }
 
@@ -42,6 +46,17 @@ message ListThingsRequest {
   google.protobuf.DoubleValue max_score = 8;
   google.protobuf.BytesValue cursor = 9;
   optional Color color = 10;
+  // Gnostic one_of with null before $ref should also collapse to a plain $ref.
+  Color secondary_color = 11 [(gnostic.openapi.v3.property) = {
+    one_of: [
+      {schema: {type: "null"}},
+      {reference: {_ref: "#/components/schemas/googleapi_nullable_params.Color"}}
+    ]
+  }];
+}
+
+message GetThingByColorRequest {
+  optional Color color = 1;
 }
 
 message ListThingsResponse {
