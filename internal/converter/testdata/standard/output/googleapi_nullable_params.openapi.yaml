@@ -73,6 +73,12 @@ paths:
           schema:
             title: color
             $ref: '#/components/schemas/googleapi_nullable_params.Color'
+        - name: secondaryColor
+          in: query
+          description: Gnostic one_of with null before $ref should also collapse to a plain $ref.
+          schema:
+            title: secondary_color
+            $ref: '#/components/schemas/googleapi_nullable_params.Color'
       responses:
         default:
           description: An unexpected error response.
@@ -86,6 +92,32 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/googleapi_nullable_params.ListThingsResponse'
+  /v1/things/{color}:
+    get:
+      tags:
+        - googleapi_nullable_params.NullableParamsService
+      summary: GetThingByColor
+      operationId: googleapi_nullable_params.NullableParamsService.GetThingByColor
+      parameters:
+        - name: color
+          in: path
+          required: true
+          schema:
+            title: color
+            $ref: '#/components/schemas/googleapi_nullable_params.Color'
+      responses:
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/googleapi_nullable_params.Thing'
 components:
   schemas:
     google.protobuf.Any:
@@ -168,6 +200,16 @@ components:
       enum:
         - COLOR_UNSPECIFIED
         - COLOR_RED
+    googleapi_nullable_params.GetThingByColorRequest:
+      type: object
+      properties:
+        color:
+          oneOf:
+            - $ref: '#/components/schemas/googleapi_nullable_params.Color'
+            - type: "null"
+          title: color
+      title: GetThingByColorRequest
+      additionalProperties: false
     googleapi_nullable_params.ListThingsRequest:
       type: object
       properties:
@@ -203,6 +245,12 @@ components:
             - $ref: '#/components/schemas/googleapi_nullable_params.Color'
             - type: "null"
           title: color
+        secondaryColor:
+          oneOf:
+            - type: "null"
+            - $ref: '#/components/schemas/googleapi_nullable_params.Color'
+          title: secondary_color
+          description: Gnostic one_of with null before $ref should also collapse to a plain $ref.
       title: ListThingsRequest
       additionalProperties: false
     googleapi_nullable_params.ListThingsResponse:
