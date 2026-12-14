@@ -1,7 +1,7 @@
 buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2 h1:9T4vYNf3ELQigBJinwuONI93AksdDBEA2PxnsjbDCOU=
 buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2/go.mod h1:TCt1lluMFnctISJXvkIQ4x3ABrPuUKCWKyjKdkJNBpw=
-buf.build/gen/go/connectrpc/eliza/connectrpc/go/v2 v2.0.2-20230913231627-233fca715f49.1 h1:HsDyzi7OhfR86iZVvDbV1bcbpT4ZbqfTYpZIsyd+fpw=
-buf.build/gen/go/connectrpc/eliza/connectrpc/go/v2 v2.0.2-20230913231627-233fca715f49.1/go.mod h1:O0VUr8lkwzIRTTri//1V2jzn5bg0XhbrwcdgIxzFyHs=
+buf.build/gen/go/connectrpc/eliza/connectrpc/go/v2 v2.1.0-20230913231627-233fca715f49.1 h1:h8ANsnXad8YqQLgkD73MCBOQaAHaZ4kJ6JNvyqCefgw=
+buf.build/gen/go/connectrpc/eliza/connectrpc/go/v2 v2.1.0-20230913231627-233fca715f49.1/go.mod h1:tpAFS2sh8H/U1GE+n67V9mEOLnIoBjMycPHzo/0u83c=
 buf.build/gen/go/connectrpc/eliza/protocolbuffers/go v1.36.12-20230913231627-233fca715f49.2 h1:sfYzB+DvOUMwFuLAso7WCWDOOY7CajsLCgm5QV4Uerw=
 buf.build/gen/go/connectrpc/eliza/protocolbuffers/go v1.36.12-20230913231627-233fca715f49.2/go.mod h1:Q3bb88X5AB67NBfOK/BfNEaOUssVwuzKdcnU9FhreZE=
 buf.build/go/protovalidate v1.4.1 h1:G/AHf1EKrY9E0gXXxkPavEppwZe/7oAVq4rBbSWu0hQ=
