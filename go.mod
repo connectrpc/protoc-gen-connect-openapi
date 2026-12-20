@@ -7,7 +7,7 @@ require (
 	buf.build/gen/go/connectrpc/eliza/connectrpc/go/v2 v2.1.0-20230913231627-233fca715f49.1
 	buf.build/gen/go/connectrpc/eliza/protocolbuffers/go v1.36.12-20230913231627-233fca715f49.2
 	buf.build/go/protovalidate v1.4.1
-	cel.dev/cel-go v0.33.4
+	cel.dev/cel-go v0.33.5
 	connectrpc.com/connect/v2 v2.2.0
 	github.com/gobwas/glob v1.1.0
 	github.com/google/gnostic v0.7.1
