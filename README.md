@@ -54,13 +54,28 @@ We can document this API as if it's a real JSON/HTTP API... because it is, and t
 ### Binaries
 You can download pre-built binaries from the [Github releases page](https://github.com/connectrpc/protoc-gen-connect-openapi/releases/latest).
 
-### asdf
+### mise
+
+Install globally or for the current project with [mise](https://mise.jdx.dev/):
 
 ```shell
-$ asdf plugin add protoc-gen-connect-openapi https://github.com/sudorandom/asdf-protoc-gen-connect-openapi.git
-$ asdf list all protoc-gen-connect-openapi
-$ asdf install protoc-gen-connect-openapi latest
-$ asdf global protoc-gen-connect-openapi latest
+mise use -g github:connectrpc/protoc-gen-connect-openapi@latest
+```
+
+Or add it to `mise.toml`:
+
+```toml
+[tools]
+"github:connectrpc/protoc-gen-connect-openapi" = "latest"
+```
+
+### aqua
+
+Install from the [aqua-registry](https://github.com/aquaproj/aqua-registry/blob/main/pkgs/connectrpc/protoc-gen-connect-openapi/registry.yaml) using [aqua](https://aquaproj.github.io/):
+
+```shell
+aqua g -i connectrpc/protoc-gen-connect-openapi
+aqua i
 ```
 
 ### Using Go
